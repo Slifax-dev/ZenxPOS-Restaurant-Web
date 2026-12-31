@@ -1,3 +1,4 @@
+import Loader from '../Loader.jsx'
 import { mdiMagnify } from '@mdi/js'
 import { useEffect, useState } from 'react'
 import { api } from '../../api/client.js'
@@ -7,7 +8,7 @@ import Icon from '../Icon.jsx'
 import Thumb from './Thumb.jsx'
 
 // Searchable product list, loaded from the server 25 at a time.
-export default function ProductPicker({ endpoint, label, placeholder, exclude = [], onPick }) {
+export default function ProductPicker({ endpoint, label, placeholder, icon = mdiMagnify, exclude = [], onPick }) {
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
@@ -40,8 +41,8 @@ export default function ProductPicker({ endpoint, label, placeholder, exclude = 
         if (event.key === 'Escape') { event.stopPropagation(); setOpen(false) }
       }}
     >
-      <div className="input">
-        <Icon path={mdiMagnify} className="field-icon" />
+      <div className={`input ${icon === mdiMagnify ? '' : 'add-input'}`}>
+        <Icon path={icon} className="field-icon" />
         <input
           aria-label={label}
           placeholder={placeholder}
@@ -62,7 +63,7 @@ export default function ProductPicker({ endpoint, label, placeholder, exclude = 
               <b>{money(row.salePrice)}</b>
             </button>
           ))}
-          {loading && <p>Loading…</p>}
+          {loading && <Loader small />}
           {!loading && result.error && <button type="button" onClick={() => { setResult({ rows: result.rows }); setAttempt(attempt + 1) }}>{result.error} Tap to retry.</button>}
           {!loading && !result.error && !rows.length && <p>No products found</p>}
           {!loading && result.hasMore && <button type="button" className="picker-more" onClick={() => setPage(page + 1)}>Load more</button>}

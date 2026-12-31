@@ -5,6 +5,8 @@ import { api } from './api/client.js'
 import { endpoints } from './api/endpoints.js'
 import AppLayout from './components/layout/AppLayout.jsx'
 import Combos from './pages/Combos.jsx'
+import ProductFormPage from './features/products/ProductFormPage.jsx'
+import ProductsPage from './features/products/ProductsPage.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Login from './pages/Login.jsx'
 import Master from './pages/Master.jsx'
@@ -41,6 +43,9 @@ export default function App() {
         <Route path="/home" element={<Dashboard />} />
         <Route path="/m/subscription" element={<Subscription />} />
         <Route path="/m/combos" element={<Combos />} />
+        <Route path="/m/products" element={<ProductsPage />} />
+        <Route path="/m/products/new" element={<ProductFormPage />} />
+        <Route path="/m/products/:productId/edit" element={<ProductFormPage />} />
         <Route path="/m/:slug" element={<Master />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

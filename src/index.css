@@ -50,7 +50,8 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Figtree, 'Segoe UI', system-ui, sans-serif; color: var(--text); background: var(--page); font-size: 14px; }
+/* font-size-adjust keeps Manrope, which runs large, about the size Figtree looked. */
+body { font-family: Manrope, Figtree,'Segoe UI', system-ui, sans-serif; color: var(--text); background: var(--page); font-size: 14px; font-size-adjust: 0.5; }
 .only-dark, :root[data-theme='dark'] .only-light { display: none !important; }
 :root[data-theme='dark'] .only-dark { display: block !important; }
 button, input, select, textarea { font: inherit; color: inherit; }

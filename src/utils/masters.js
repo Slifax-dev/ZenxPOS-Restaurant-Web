@@ -1,3 +1,5 @@
+import noExpensesHead from '../assets/empty/NoExpensesHeadSmall.png'
+
 // The master screens. Endpoints, field names and rules are the same as the mobile app's.
 const LETTERS_AND_DIGITS = /^(?=.*[A-Za-z])[A-Za-z0-9]+$/
 const alphanumeric = (value) => value.replace(/[^A-Za-z0-9]/g, '')
@@ -179,6 +181,11 @@ export const MASTERS = {
     columns: [column('smCode', 'SM Code'), column('smName', 'SM Name'), column('teamName', 'Team'), column('commissionPercent', 'Commission %')],
   },
 }
+
+// Wording and picture for an empty list, as in the app.
+const PLURALS = { 'customer': 'Customers', 'category': 'Categories', 'subcategory': 'SubCategories', 'units': 'Units', 'brand': 'Brands', 'colour': 'Colours', 'size': 'Sizes', 'teams': 'Teams', 'tax-gst': 'Taxes', 'payment-modes': 'Payment Modes', 'expenses-heads': 'Expenses Heads', 'sales-man': 'Salespeople' }
+for (const [slug, plural] of Object.entries(PLURALS)) MASTERS[slug].plural = plural
+MASTERS['expenses-heads'].emptyImage = noExpensesHead
 
 // The API reports failures as a string, a list or a { field: message } object.
 export const errorText = (failure, fallback = 'Something went wrong. Please try again.') => {
