@@ -25,15 +25,14 @@
 .tl-drawing { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 112px; }
 .tl-tile.off .tl-drawing { filter: grayscale(1); opacity: .45; }
 .tl-row { display: flex; gap: 8px; }
-.tl-drawing i { flex: none; width: 24px; height: 15px; border: 2px solid var(--tone); background: var(--surface); box-shadow: inset 0 0 0 2px var(--wash); }
-.tl-drawing.busy i { background: var(--tone); }
+.tl-drawing i { flex: none; width: 24px; height: 15px; border: 2px solid color-mix(in srgb, var(--primary) 70%, var(--surface)); background: color-mix(in srgb, var(--primary) 16%, var(--surface)); }
 .tl-row.top i { border-top-width: 5px; border-radius: 10px 10px 4px 4px; }
 .tl-row.bottom i { border-bottom-width: 5px; border-radius: 4px 4px 10px 10px; }
 .tl-middle { display: flex; align-items: center; gap: 3px; }
 .tl-middle i.end { width: 15px; height: 24px; }
 .tl-middle i.left { border-left-width: 5px; border-radius: 10px 4px 4px 10px; }
 .tl-middle i.right { border-right-width: 5px; border-radius: 4px 10px 10px 4px; }
-.tl-wood { display: grid; place-items: center; width: max(78px, calc(var(--long) * 32px)); height: 52px; border: 2px solid var(--primary); border-radius: 12px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--primary) 22%, transparent) 0 2px, transparent 2px 11px), linear-gradient(150deg, color-mix(in srgb, var(--primary) 12%, var(--surface)), color-mix(in srgb, var(--primary) 30%, var(--surface))); box-shadow: 0 5px 12px color-mix(in srgb, var(--primary) 25%, transparent); }
+.tl-wood { display: grid; place-items: center; width: max(78px, calc(var(--long) * 32px)); height: 52px; border: 2px solid var(--primary); border-radius: 12px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--primary) 10%, transparent) 0 2px, transparent 2px 11px), linear-gradient(150deg, color-mix(in srgb, var(--primary) 5%, var(--surface)), color-mix(in srgb, var(--primary) 13%, var(--surface))); box-shadow: 0 4px 10px color-mix(in srgb, var(--primary) 14%, transparent); }
 .tl-wood b { padding: 2px 8px; border-radius: 7px; background: var(--surface); color: var(--primary); font-size: 13px; }
 .tl-drawing.round .tl-wood { width: 62px; height: 62px; border-radius: 50%; }
 
