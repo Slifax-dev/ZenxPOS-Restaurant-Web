@@ -3,10 +3,13 @@ import { useDispatch, useSelector } from 'react-redux'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { api } from './api/client.js'
 import { endpoints } from './api/endpoints.js'
-import Home from './pages/Home.jsx'
+import AppLayout from './components/layout/AppLayout.jsx'
+import ComingSoon from './pages/ComingSoon.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import Splash from './pages/Splash.jsx'
+import Subscription from './pages/Subscription.jsx'
 import { updateUser } from './store/authSlice.js'
 import { saveUser } from './utils/session.js'
 
@@ -33,7 +36,11 @@ export default function App() {
       <Route path="/" element={<Splash />} />
       <Route path="/login" element={isLoggedIn ? <Navigate to="/home" replace /> : <Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/home" element={isLoggedIn ? <Home /> : <Navigate to="/login" replace />} />
+      <Route element={isLoggedIn ? <AppLayout /> : <Navigate to="/login" replace />}>
+        <Route path="/home" element={<Dashboard />} />
+        <Route path="/m/subscription" element={<Subscription />} />
+        <Route path="/m/:slug" element={<ComingSoon />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

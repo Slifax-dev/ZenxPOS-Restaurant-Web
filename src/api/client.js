@@ -1,9 +1,8 @@
 import axios from 'axios'
 import { clearSession, getToken, SESSION_MESSAGE_KEY } from '../utils/session.js'
 
-// Dev uses the Vite proxy (same origin). A production build calls the API directly.
-const baseURL = import.meta.env.VITE_API_BASE_URL
-  ?? (import.meta.env.PROD ? 'https://retail-api.zenxpos.com' : '')
+// Same origin everywhere: the Vite proxy in dev, api/proxy.js on Vercel.
+const baseURL = import.meta.env.VITE_API_BASE_URL ?? ''
 
 export const api = axios.create({
   baseURL,
