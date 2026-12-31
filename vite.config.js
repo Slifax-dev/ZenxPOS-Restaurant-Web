@@ -20,6 +20,11 @@ export default defineConfig(({ mode }) => {
           changeOrigin: true,
           configure: (proxy) => proxy.on('proxyReq', (request) => request.removeHeader('origin')),
         },
+        '/uploads': {
+          target: env.VITE_PROXY_TARGET || 'https://staging-retail-api.zenxpos.com',
+          changeOrigin: true,
+          configure: (proxy) => proxy.on('proxyReq', (request) => request.removeHeader('origin')),
+        },
       },
     },
   }
