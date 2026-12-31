@@ -21,19 +21,19 @@
 .tl-seats { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
 .tl-tile small { font-size: 12px; color: var(--muted); }
 
-/* Table seen from above: free tables have empty chairs, busy tables have coloured ones. */
+/* Table seen from above: a clean white table; the chairs carry the status colour. */
 .tl-drawing { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 112px; }
 .tl-tile.off .tl-drawing { filter: grayscale(1); opacity: .45; }
 .tl-row { display: flex; gap: 8px; }
-.tl-drawing i { flex: none; width: 24px; height: 15px; border: 2px solid color-mix(in srgb, var(--primary) 70%, var(--surface)); background: color-mix(in srgb, var(--primary) 16%, var(--surface)); }
+.tl-drawing i { flex: none; width: 24px; height: 15px; border: 2px solid var(--tone); background: var(--surface); }
 .tl-row.top i { border-top-width: 5px; border-radius: 10px 10px 4px 4px; }
 .tl-row.bottom i { border-bottom-width: 5px; border-radius: 4px 4px 10px 10px; }
 .tl-middle { display: flex; align-items: center; gap: 3px; }
 .tl-middle i.end { width: 15px; height: 24px; }
 .tl-middle i.left { border-left-width: 5px; border-radius: 10px 4px 4px 10px; }
 .tl-middle i.right { border-right-width: 5px; border-radius: 4px 10px 10px 4px; }
-.tl-wood { display: grid; place-items: center; width: max(78px, calc(var(--long) * 32px)); height: 52px; border: 2px solid var(--primary); border-radius: 12px; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--primary) 10%, transparent) 0 2px, transparent 2px 11px), linear-gradient(150deg, color-mix(in srgb, var(--primary) 5%, var(--surface)), color-mix(in srgb, var(--primary) 13%, var(--surface))); box-shadow: 0 4px 10px color-mix(in srgb, var(--primary) 14%, transparent); }
-.tl-wood b { padding: 2px 8px; border-radius: 7px; background: var(--surface); color: var(--primary); font-size: 13px; }
+.tl-wood { display: grid; place-items: center; width: max(78px, calc(var(--long) * 32px)); height: 52px; border: 2px solid color-mix(in srgb, var(--muted) 35%, var(--surface)); border-radius: 12px; background: var(--surface); }
+.tl-wood b { color: var(--text); font-size: 13px; }
 .tl-drawing.round .tl-wood { width: 62px; height: 62px; border-radius: 50%; }
 
 .tl-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }

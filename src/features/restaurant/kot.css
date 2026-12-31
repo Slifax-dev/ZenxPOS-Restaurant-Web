@@ -1,0 +1,68 @@
+/* KOT System screen. */
+.master.kot-page { height: auto; grid-template-rows: none; }
+
+.kot-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.kot-tile { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 12px; background: var(--surface); text-align: left; font-size: 13px; color: var(--muted); }
+.kot-tile > span { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--tone) 12%, var(--surface)); color: var(--tone); }
+.kot-tile b { font-size: 22px; line-height: 1.2; color: var(--text); }
+.kot-tile[aria-selected='true'] { border-color: var(--primary); background: var(--primary-soft); }
+.kot-tile[aria-selected='true'] b { color: var(--primary); }
+
+.kot-heading { display: flex; align-items: center; gap: 8px; padding-left: 10px; border-left: 4px solid var(--primary); font-size: 15px; }
+.kot-heading span { padding: 2px 9px; border-radius: 10px; background: var(--field); font-size: 12px; }
+
+.kot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; align-items: start; }
+.kot-grid:empty { display: none; }
+
+.kot-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--primary-border); border-radius: 14px; background: var(--surface); }
+.kot-card > header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--primary-soft); border-bottom: 1px solid var(--primary-border); }
+.kot-card > header > div { flex: 1; min-width: 0; }
+.kot-card h3 { font-size: 15px; }
+.kot-card header p { font-size: 12px; color: var(--muted); }
+.kot-card-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--surface); color: var(--primary); }
+.kot-count { display: grid; justify-items: end; font-size: 11px; color: var(--muted); }
+.kot-count b { padding: 1px 9px; border-radius: 999px; background: var(--primary); color: #FFFFFF; }
+.kot-late { display: flex; align-items: center; gap: 6px; padding: 5px 12px; background: color-mix(in srgb, #E02424 12%, var(--surface)); color: #E02424; font-size: 12px; font-weight: 600; }
+
+/* A long card scrolls inside, so every card stays compact. */
+.kot-list { max-height: 340px; overflow-y: auto; }
+.kot-ticket { padding: 10px 12px; }
+.kot-ticket + .kot-ticket { border-top: 1.5px dashed var(--border); }
+.kot-ticket-head { display: flex; align-items: center; gap: 8px; }
+.kot-number { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; }
+.kot-number input { width: 17px; height: 17px; accent-color: var(--primary); }
+.kot-chip { display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 2px 9px; border-radius: 999px; background: color-mix(in srgb, var(--tone) 12%, var(--surface)); color: var(--tone); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.kot-timer { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); }
+.kot-timer.late { color: #E02424; }
+.kot-meta { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--muted); }
+.kot-note { display: flex; gap: 6px; margin-top: 8px; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, #D97706 12%, var(--surface)); color: #D97706; font-size: 12px; }
+
+.kot-ticket ul { margin: 6px 0 0; padding: 0; list-style: none; }
+.kot-item { display: grid; grid-template-columns: minmax(0, 1fr) 36px 84px; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--divider); }
+.kot-item-main { display: flex; align-items: center; gap: 9px; padding: 0; border: 0; background: none; text-align: left; color: var(--text); }
+.kot-item-main:disabled { cursor: default; }
+.kot-item-main:not(:disabled):hover b { color: var(--primary); }
+.kot-item-main > span:last-child { display: grid; min-width: 0; }
+.kot-item-main b { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.kot-item-main small { font-size: 11px; color: var(--muted); white-space: pre-line; }
+.kot-item-main em { font-size: 11px; font-style: normal; color: var(--primary); }
+.kot-item-icon { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; background: color-mix(in srgb, var(--tone) 12%, var(--surface)); color: var(--tone); }
+.kot-item.cancelled b { text-decoration: line-through; color: var(--muted); }
+.kot-qty { text-align: center; font-size: 13px; font-weight: 700; }
+.kot-cancel { display: inline-flex; align-items: center; justify-content: center; gap: 3px; padding: 3px 8px; border: 1px solid color-mix(in srgb, #E02424 35%, var(--surface)); border-radius: 999px; background: var(--surface); color: #E02424; font-size: 11px; font-weight: 700; }
+
+.kot-card > footer { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--divider); background: var(--field); }
+.kot-card > footer button { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 40px; font-size: 13px; }
+.kot-page button.primary-button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* The white box fills the window; only the table cards scroll inside it. */
+@media (min-width: 700px) and (min-height: 640px) {
+  .master.kot-page { height: calc(100dvh - 103px); grid-template-rows: auto auto minmax(0, 1fr); }
+  .kot-page .kot-heading { margin-bottom: 12px; }
+  .kot-page .kot-grid { flex: 1; min-height: 0; overflow-y: auto; align-content: start; }
+  .kot-page .kot-grid:empty { display: none; }
+  .kot-page .panel > .empty-state { flex: 1; align-content: center; }
+}
+
+.page-title .kot-search { width: min(100%, 320px); min-height: 42px; padding: 0 12px; background: var(--surface); }
+.kot-search button { display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--muted); }

@@ -21,9 +21,6 @@
 .rs-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 
 /* Reservation form and popup (also opened from Table Layout). */
-.rv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.rv-hint { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; }
-.rv-summary { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--primary-soft); font-size: 13px; }
 .rv-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .rv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .rv-actions button { display: inline-flex; align-items: center; gap: 6px; width: auto; font-size: 13px; }

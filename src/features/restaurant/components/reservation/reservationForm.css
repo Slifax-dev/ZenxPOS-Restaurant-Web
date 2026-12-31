@@ -1,0 +1,28 @@
+/* New / edit reservation popup. */
+.modal.master-modal.rv-modal { width: min(100%, 680px); }
+.rv-modal .mm-body { padding: 16px 22px 18px; }
+.rv-modal .field { min-width: 0; margin: 0; }
+.rv-modal .input input:disabled { color: var(--muted); cursor: not-allowed; }
+
+.rv-section { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--primary); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.rv-section::after { content: ''; flex: 1; height: 1px; background: var(--divider); }
+.rv-two + .rv-section { margin-top: 20px; }
+.rv-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+@media (max-width: 560px) { .rv-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* The guest stepper is as tall and wide as the inputs beside it. */
+.rv-modal .rs-stepper { display: flex; justify-content: space-between; min-height: 44px; padding: 3px 5px; border-radius: 10px; background: var(--field); }
+
+.rv-hint { display: flex; align-items: center; gap: 8px; margin: 10px 0 16px; color: var(--muted); font-size: 12px; }
+.rv-hint.good { color: #12A96B; }
+.rv-hint.bad { color: var(--danger); }
+.rv-hint button { padding: 0; border: 0; background: none; color: var(--primary); font-weight: 700; }
+
+.rv-modal .input:has(textarea) { align-items: flex-start; }
+.rv-modal .input:has(textarea) > svg { margin-top: 12px; }
+.rv-modal .input textarea { resize: none; }
+
+.rv-summary { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; padding: 12px 14px; border: 1px dashed var(--primary-border); border-radius: 12px; color: var(--muted); font-size: 13px; }
+.rv-summary > svg { flex-shrink: 0; color: var(--primary); }
+.rv-summary.ready { border-style: solid; background: var(--primary-soft); color: var(--text); }
+.rv-modal .mm-body > .error-box { margin: 12px 0 0; }

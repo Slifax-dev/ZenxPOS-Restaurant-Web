@@ -1,5 +1,5 @@
 import {
-  mdiAccountOutline, mdiAccountStarOutline, mdiBarcode, mdiCakeVariantOutline, mdiCellphone, mdiCheck, mdiCityVariantOutline,
+  mdiAccountKeyOutline, mdiAccountOutline, mdiAccountStarOutline, mdiBarcode, mdiCakeVariantOutline, mdiCellphone, mdiCheck, mdiCityVariantOutline,
   mdiClose, mdiContentSaveOutline, mdiFileDocumentOutline, mdiLoading, mdiMapMarkerOutline, mdiPartyPopper, mdiPencilOutline,
   mdiPercentOutline, mdiPlus, mdiTableChair, mdiTagOutline,
 } from '@mdi/js'
@@ -16,7 +16,7 @@ const FIELD_ICONS = [
   [/mobile/i, mdiCellphone], [/customerType/, mdiAccountStarOutline], [/customerName|smName/, mdiAccountOutline],
   [/city/i, mdiCityVariantOutline], [/address/i, mdiMapMarkerOutline], [/gst/i, mdiFileDocumentOutline],
   [/discount|percent/i, mdiPercentOutline], [/birthday/i, mdiCakeVariantOutline], [/anniversary/i, mdiPartyPopper],
-  [/table/i, mdiTableChair], [/code/i, mdiBarcode],
+  [/role/i, mdiAccountKeyOutline], [/table/i, mdiTableChair], [/code/i, mdiBarcode],
 ]
 const fieldIcon = (name) => FIELD_ICONS.find(([pattern]) => pattern.test(name))?.[1] ?? mdiTagOutline
 

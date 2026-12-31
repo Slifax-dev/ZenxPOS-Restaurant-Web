@@ -50,6 +50,15 @@ export const tableActions = (table, user) => {
   } else if (!live.occupancy && table.layoutStatus === 'Available' && canDo(user, 'tablereservation', 'add')) {
     actions.push('reserve')
   }
+  // Billing and ordering sit last (the main button).
+  if (canDo(user, 'kot', 'add')) {
+    if (live.occupancy?.state === 'dining' && live.tableSessionId != null && live.billId == null) actions.push('bill')
+    if (live.occupancy?.state === 'dining' && live.tableSessionId != null) {
+      if (table.layoutStatus === 'Occupied') actions.push('addItems')
+    } else if (!live.occupancy && table.layoutStatus === 'Available' && live.walkInAllowed !== false && live.reservationId == null) {
+      actions.push('startOrder')
+    }
+  }
   return actions
 }
 

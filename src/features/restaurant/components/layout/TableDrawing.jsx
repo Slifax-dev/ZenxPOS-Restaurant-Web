@@ -1,12 +1,12 @@
 // A wooden table with its chairs, seen from above. Big tables get one chair at each end.
 const chairs = (count) => Array.from({ length: count }, (_, index) => <i key={index} />)
 
-export default function TableDrawing({ seats, name, busy }) {
+export default function TableDrawing({ seats, name }) {
   const count = Math.min(seats, 12)
   const ends = count >= 6 ? 1 : 0
   const rest = count - ends * 2
   return (
-    <span className={`tl-drawing${count <= 2 ? ' round' : ''}${busy ? ' busy' : ''}`}>
+    <span className={`tl-drawing${count <= 2 ? ' round' : ''}`}>
       <span className="tl-row top">{chairs(Math.ceil(rest / 2))}</span>
       <span className="tl-middle">
         {ends > 0 && <i className="end left" />}
