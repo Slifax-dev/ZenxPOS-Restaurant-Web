@@ -1,0 +1,7 @@
+/* Day tabs of the reservation list. */
+.rv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.rv-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-weight: 600; font-size: 13px; }
+.rv-tabs span { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 11px; }
+.rv-tabs button.active { border-color: var(--primary); background: var(--primary); color: #FFFFFF; }
+.rv-tabs button.active span { background: rgba(255, 255, 255, .25); color: #FFFFFF; }
+.rv-page td small { display: block; color: var(--muted); }

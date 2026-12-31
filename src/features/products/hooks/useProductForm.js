@@ -98,7 +98,7 @@ export default function useProductForm(product, unitName, onSaved) {
   }
 
   return {
-    isEdit: Boolean(productId), values, variants, addOns, controls, image, errors, saving, touched,
+    isEdit: Boolean(productId), productId, values, variants, addOns, controls, image, errors, saving, touched,
     change, saveVariant, removeVariant, changeAddOns, changeControls, changeImage, submit,
   }
 }

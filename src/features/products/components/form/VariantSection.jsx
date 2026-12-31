@@ -49,6 +49,7 @@ export default function VariantSection({ form, unitName, hasUnit, hasTax, select
         unitName={unitName}
         hasUnit={hasUnit}
         hasTax={hasTax}
+        productId={form.productId}
         onSave={save}
         onDirty={onDirty}
         onNeedBasic={onNeedBasic}

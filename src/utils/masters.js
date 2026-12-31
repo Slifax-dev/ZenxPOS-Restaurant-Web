@@ -170,6 +170,7 @@ export const MASTERS = {
     list: '/api/getSalesMans',
     byId: '/api/getSalesManById',
     listParams: { teamId: null },
+    filter: { name: 'teamId', label: 'All teams' },
     add: '/api/addSalesMan',
     update: '/api/updateSalesMan',
     fields: [
