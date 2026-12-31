@@ -1,7 +1,7 @@
 import {
-  mdiCalendarMonthOutline, mdiCardAccountDetailsOutline, mdiChevronDown, mdiClose, mdiHeadset, mdiLockOutline, mdiLogout, mdiMenu,
+  mdiCalendarMonthOutline, mdiCardAccountDetailsOutline, mdiChevronDown, mdiClose, mdiHeadset, mdiLockOutline, mdiLogout, mdiMenu, mdiMenuOpen,
 } from '@mdi/js'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import '../../dashboard.css'
@@ -19,7 +19,13 @@ import Modal from '../Modal.jsx'
 import ThemeToggle from '../ThemeToggle.jsx'
 import Sidebar from './Sidebar.jsx'
 
-const isNarrow = () => window.matchMedia('(max-width: 999px)').matches
+const NARROW = '(max-width: 999px)'
+const isNarrow = () => window.matchMedia(NARROW).matches
+const watchNarrow = (onChange) => {
+  const media = window.matchMedia(NARROW)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
 
 export default function AppLayout() {
   const dispatch = useDispatch()
@@ -28,6 +34,8 @@ export default function AppLayout() {
   const user = useSelector((state) => state.auth.user)
   const permissions = user?.permissions
   const [menuOpen, setMenuOpen] = useState(() => !isNarrow())
+  // On wide screens a closed menu stays as an icon strip; on narrow ones it slides away.
+  const narrow = useSyncExternalStore(watchNarrow, isNarrow)
   const [profileOpen, setProfileOpen] = useState(false)
   const [dialog, setDialog] = useState(null) // 'password' | 'help' | 'logout'
   const [leaving, setLeaving] = useState(false)
@@ -80,6 +88,8 @@ export default function AppLayout() {
         businessName={user?.businessName}
         userName={user?.name}
         showDashboard={!user?.renewalRequired && hasFeaturePermission(permissions, 'Dashboard')}
+        compact={!narrow && !menuOpen}
+        onExpand={() => setMenuOpen(true)}
         onNavigate={() => isNarrow() && setMenuOpen(false)}
         onLogout={() => open('logout')}
       />
@@ -87,8 +97,8 @@ export default function AppLayout() {
 
       <div className="app-main">
         <header className="app-header">
-          <button type="button" className="icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen}>
-            <Icon path={mdiMenu} size={22} />
+          <button type="button" className="icon-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Minimize menu' : 'Expand menu'} title={menuOpen ? 'Minimize menu' : 'Expand menu'} aria-expanded={menuOpen}>
+            <Icon path={menuOpen ? mdiMenuOpen : mdiMenu} size={22} />
           </button>
           {user?.logo && <img className="business-logo" src={user.logo} alt="" />}
           <div className="header-title">
