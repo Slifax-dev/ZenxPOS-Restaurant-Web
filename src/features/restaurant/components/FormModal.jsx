@@ -7,7 +7,8 @@ import { showToast } from '../../../components/toastStore.js'
 import { errorText } from '../../../utils/masters.js'
 
 // `validate` returns true when the fields are fine; `save` sends them.
-export default function FormModal({ title, editing, hint, validate, save, savedMessage, onClose, onSaved, children }) {
+// `className`, `icon` and `submitLabel` are optional, for a form that needs its own look.
+export default function FormModal({ title, editing, hint, validate, save, savedMessage, onClose, onSaved, children, className = '', icon, submitLabel }) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
@@ -27,9 +28,9 @@ export default function FormModal({ title, editing, hint, validate, save, savedM
   }
 
   return (
-    <Modal label={title} onClose={onClose} className="master-modal">
+    <Modal label={title} onClose={onClose} className={`master-modal ${className}`}>
       <header className="mm-header">
-        <span className="mm-badge"><Icon path={editing ? mdiPencilOutline : mdiPlus} size={22} /></span>
+        <span className="mm-badge"><Icon path={icon || (editing ? mdiPencilOutline : mdiPlus)} size={22} /></span>
         <div>
           <h2>{title}</h2>
           <p>{hint}</p>
@@ -43,7 +44,7 @@ export default function FormModal({ title, editing, hint, validate, save, savedM
           <button type="button" className="secondary-button" onClick={onClose}><Icon path={mdiClose} />Cancel</button>
           <button type="submit" className="primary-button" disabled={saving}>
             <Icon path={saving ? mdiLoading : editing ? mdiCheck : mdiContentSaveOutline} className={saving ? 'spin' : undefined} />
-            {saving ? 'Saving…' : editing ? 'Update' : 'Save'}
+            {saving ? 'Saving…' : submitLabel || (editing ? 'Update' : 'Save')}
           </button>
         </footer>
       </form>

@@ -2,12 +2,14 @@
 import { mdiFilterRemoveOutline, mdiSnowflake } from '@mdi/js'
 import { useState } from 'react'
 import { useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 import noTables from '../../assets/empty/NoTableLayoutSmall.png'
 import EmptyState from '../../components/EmptyState.jsx'
 import Icon from '../../components/Icon.jsx'
 import Loader from '../../components/Loader.jsx'
 import { menuIcon } from '../../utils/menu.js'
 import { getLayout } from './api/diningApi.js'
+import BillModal from './components/bill/BillModal.jsx'
 import ShiftTableForm from './components/layout/ShiftTableForm.jsx'
 import SentOrder from './components/layout/SentOrder.jsx'
 import TableDetails from './components/layout/TableDetails.jsx'
@@ -26,6 +28,7 @@ const NO_FILTERS = { floor: '', seats: '', ac: '', status: '' }
 
 export default function TableLayoutPage() {
   const user = useSelector((state) => state.auth.user)
+  const navigate = useNavigate()
   const { data, loading, error, reload } = useLive(getLayout)
   const [filters, setFilters] = useState(NO_FILTERS)
   const [open, setOpen] = useState(null) // { id, view }
@@ -105,10 +108,13 @@ export default function TableLayoutPage() {
       </section>
 
       {selected && open.view === 'details' && (
-        <TableDetails table={selected} actions={tableActions(selected, user)} timeZone={user?.timeZone} onClose={close} onAction={(view) => setOpen({ id: selected.id, view })} />
+        <TableDetails table={selected} actions={tableActions(selected, user)} timeZone={user?.timeZone} onClose={close} onAction={(view) => (view === 'startOrder' || view === 'addItems' ? navigate(`/m/kot-orders?table=${selected.id}`) : setOpen({ id: selected.id, view }))} />
       )}
       {selected && open.view === 'viewOrder' && selected.live?.tableSessionId != null && (
         <SentOrder table={selected} timeZone={user?.timeZone} onClose={close} />
+      )}
+      {selected && open.view === 'bill' && selected.live?.tableSessionId != null && (
+        <BillModal table={{ id: selected.id, name: selected.tableName, sessionId: selected.live.tableSessionId }} onClose={() => { close(); reload() }} onSaved={done} />
       )}
       {selected && open.view === 'shift' && selected.live?.tableSessionId != null && (
         <ShiftTableForm table={selected} targets={shiftTargets(tables, selected)} onClose={close} onSaved={done} />

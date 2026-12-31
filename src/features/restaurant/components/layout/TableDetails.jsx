@@ -1,6 +1,6 @@
 // Popup of one table with the actions allowed right now.
 import {
-  mdiCalendarClockOutline, mdiCalendarPlus, mdiClipboardListOutline, mdiClose, mdiSwapHorizontal, mdiTableChair,
+  mdiCalendarClockOutline, mdiCalendarPlus, mdiClipboardListOutline, mdiClose, mdiPlusCircleOutline, mdiReceiptTextCheckOutline, mdiSwapHorizontal, mdiTableChair,
 } from '@mdi/js'
 import Icon from '../../../../components/Icon.jsx'
 import Modal from '../../../../components/Modal.jsx'
@@ -13,6 +13,9 @@ const BUTTONS = {
   reserve: ['Reserve Table', mdiCalendarPlus],
   viewOrder: ['View Order', mdiClipboardListOutline],
   shift: ['Shift Table', mdiSwapHorizontal],
+  bill: ['Close Bill', mdiReceiptTextCheckOutline],
+  startOrder: ['Start Order', mdiPlusCircleOutline],
+  addItems: ['Add Items', mdiPlusCircleOutline],
 }
 
 export default function TableDetails({ table, actions, timeZone, onAction, onClose }) {

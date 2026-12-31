@@ -1,0 +1,85 @@
+/* KOT Orders: tables or menu on the left, the cart on the right. */
+.master.ko-page { height: auto; grid-template-rows: none; }
+.page-title .ko-head-button { display: flex; align-items: center; gap: 8px; width: auto; min-height: 42px; }
+
+.ko-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: 0; }
+@media (min-width: 900px) { .ko-body { grid-template-columns: minmax(0, 1fr) 350px; } }
+.ko-scroll { min-height: 0; overflow-y: auto; align-content: start; }
+
+@media (min-width: 900px) and (min-height: 600px) {
+  .master.ko-page { height: calc(100dvh - 103px); grid-template-rows: auto minmax(0, 1fr); }
+  .ko-body { grid-template-rows: minmax(0, 1fr); }
+  .ko-body .ko-scroll { flex: 1; }
+  .ko-body .ko-scroll:empty { display: none; }
+  .ko-body .panel > .empty-state { flex: 1; align-content: center; }
+}
+
+.ko-tables { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding: 2px; }
+.ko-table { display: grid; justify-items: start; gap: 5px; padding: 12px; border: 1px solid color-mix(in srgb, var(--tone) 35%, var(--border)); border-top: 4px solid var(--tone); border-radius: 12px; background: var(--surface); color: var(--text); text-align: left; }
+.ko-table:hover { border-color: var(--tone); }
+.ko-table-name { padding: 2px 10px; border-radius: 8px; background: color-mix(in srgb, var(--tone) 12%, var(--surface)); font-weight: 700; }
+.ko-table-status { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--tone); }
+.ko-table-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--tone); }
+.ko-legend { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 16px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+.ko-legend span { display: flex; align-items: center; gap: 6px; }
+.ko-legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--tone); }
+.ko-legend b { color: var(--text); }
+.ko-table-seats { display: flex; align-items: center; gap: 5px; font-size: 13px; }
+.ko-ac { margin-left: 6px; color: #0EA5E9; }
+.ko-table small { font-size: 11px; color: var(--muted); }
+
+.ko-categories { display: flex; flex-shrink: 0; gap: 8px; overflow-x: auto; margin-bottom: 12px; padding-bottom: 4px; }
+.ko-categories button { flex-shrink: 0; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 600; }
+.ko-categories button.active { border-color: var(--primary); background: var(--primary); color: #FFFFFF; }
+
+.ko-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding: 2px; }
+.ko-dish { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); text-align: left; }
+.ko-dish:hover, .ko-dish.picked { border-color: var(--primary); }
+.ko-dish .thumb { width: 100% !important; }
+.ko-dish-name { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.ko-dish-price { display: flex; align-items: center; justify-content: space-between; font-weight: 700; color: var(--primary); }
+.ko-dish-price em { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--primary-soft); }
+.ko-dish > b { position: absolute; top: 5px; right: 5px; min-width: 24px; padding: 2px 6px; border-radius: 999px; background: var(--primary); color: #FFFFFF; font-size: 12px; text-align: center; }
+.ko-food { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #12A96B; }
+.ko-food.nonveg { background: #E02424; }
+.ko-food.egg { background: #D97706; }
+
+.ko-cart { min-height: 0; }
+.ko-cart .kot-heading { margin-bottom: 10px; }
+.ko-details { display: grid; gap: 8px; margin-bottom: 8px; }
+.ko-details .input { min-height: 40px; padding: 0 12px; }
+.ko-details .rs-stepper { justify-content: space-between; }
+.ko-cart ul { margin: 0; padding: 0; list-style: none; }
+.ko-cart li { display: flex; align-items: flex-start; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--divider); }
+.ko-cart li > div { display: grid; flex: 1; min-width: 0; justify-items: start; font-size: 13px; }
+.ko-cart li small { font-size: 11px; color: var(--muted); }
+.ko-remove { padding: 0; border: 0; background: none; color: #E02424; }
+.ko-note { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--primary); font-size: 11px; text-align: left; }
+.ko-line { display: grid; justify-items: end; gap: 6px; font-size: 13px; }
+.ko-cart .ko-line .rs-stepper, .ko-option .rs-stepper { gap: 8px; padding: 2px; }
+.ko-cart .ko-line .rs-stepper button { width: 26px; height: 26px; }
+.ko-cart .ko-line .rs-stepper b, .ko-option .rs-stepper b, .ko-quantity b { min-width: 22px; }
+.ko-cart footer { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
+.ko-cart footer p { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+.ko-cart footer p b { font-size: 18px; color: var(--primary); }
+.ko-cart footer > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ko-cart footer button { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 42px; font-size: 13px; }
+.ko-cart footer button:disabled { opacity: .5; }
+
+.ko-option { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--divider); }
+.ko-option > span:first-child { display: flex; align-items: center; gap: 8px; }
+.ko-option > span:first-child:has(small) { display: grid; gap: 0; }
+.ko-option small { font-size: 12px; color: var(--muted); }
+.ko-option input { width: 17px; height: 17px; accent-color: var(--primary); }
+.ko-add { display: inline-flex; align-items: center; gap: 4px; padding: 6px 14px; border: 1px solid var(--primary); border-radius: 9px; background: var(--surface); color: var(--primary); font-weight: 700; font-size: 12px; }
+.ko-group { margin: 0 0 12px; padding: 0; border: 0; }
+.ko-group legend { padding: 0; font-weight: 700; font-size: 13px; }
+.ko-group legend em { font-style: normal; font-weight: 500; font-size: 11px; color: var(--muted); }
+.mm-footer .ko-quantity { margin-right: auto; }
+.confirm-actions.three { grid-template-columns: 1fr 1fr 1fr; }
+
+/* Room for View KOTs, Close Bill and the table on one row. */
+.ko-page .page-title .kot-search { flex: 1 1 160px; width: auto; max-width: 320px; }
+.page-title > .ko-sound { flex: 0 0 auto; min-width: 0; min-height: 42px; padding: 0 10px; gap: 6px; background: var(--surface); }
+.ko-sound button { display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--primary); }
+.ko-sound select { padding: 6px 0; }

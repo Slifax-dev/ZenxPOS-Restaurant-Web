@@ -1,0 +1,16 @@
+/* Close Bill popup */
+.bl-items { list-style: none; margin: 0; padding: 0; }
+.bl-items li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--border); }
+.bl-items small { display: block; color: var(--muted); }
+.bl-charge { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 8px; font-weight: 600; }
+.bl-charge input, .bl-mode input { width: 120px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: right; }
+.bl-summary { margin: 0 0 12px; }
+.bl-summary div { display: flex; justify-content: space-between; padding: 3px 0; }
+.bl-summary dd { margin: 0; }
+.bl-summary .total { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 18px; font-weight: 800; }
+.bl-mode { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.bl-mode button { flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.bl-mode button.active { border-color: #F26B21; color: #F26B21; font-weight: 700; }
+.bl-change { display: flex; justify-content: space-between; color: #16A34A; }
+.bl-pay small { color: var(--muted); }
+.bl-problem { margin-right: auto; color: #B42318; font-size: 13px; }

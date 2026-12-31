@@ -102,6 +102,17 @@ const customer = {
 
 export const MASTERS = {
   customer,
+  roles: {
+    title: 'Roles',
+    what: 'Role',
+    listKey: 'roles',
+    list: '/api/getRoles',
+    byId: '/api/getRoleById',
+    add: '/api/addRole',
+    update: '/api/updateRole',
+    fields: [nameField('roleTitle', 'Role Title')],
+    columns: [column('roleTitle', 'Role Title')],
+  },
   category: { ...category, printer: true },
   subcategory: {
     ...subCategory,
@@ -184,7 +195,7 @@ export const MASTERS = {
 }
 
 // Wording and picture for an empty list, as in the app.
-const PLURALS = { 'customer': 'Customers', 'category': 'Categories', 'subcategory': 'SubCategories', 'units': 'Units', 'brand': 'Brands', 'colour': 'Colours', 'size': 'Sizes', 'teams': 'Teams', 'tax-gst': 'Taxes', 'payment-modes': 'Payment Modes', 'expenses-heads': 'Expenses Heads', 'sales-man': 'Salespeople' }
+const PLURALS = { 'customer': 'Customers', 'roles': 'Roles', 'category': 'Categories', 'subcategory': 'SubCategories', 'units': 'Units', 'brand': 'Brands', 'colour': 'Colours', 'size': 'Sizes', 'teams': 'Teams', 'tax-gst': 'Taxes', 'payment-modes': 'Payment Modes', 'expenses-heads': 'Expenses Heads', 'sales-man': 'Salespeople' }
 for (const [slug, plural] of Object.entries(PLURALS)) MASTERS[slug].plural = plural
 MASTERS['expenses-heads'].emptyImage = noExpensesHead
 
