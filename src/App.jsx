@@ -5,11 +5,17 @@ import { api } from './api/client.js'
 import { endpoints } from './api/endpoints.js'
 import AppLayout from './components/layout/AppLayout.jsx'
 import FloorsPage from './features/restaurant/FloorsPage.jsx'
+import KitchenDisplayPage from './features/restaurant/KitchenDisplayPage.jsx'
+import KotOrdersPage from './features/restaurant/KotOrdersPage.jsx'
+import KotSystemPage from './features/restaurant/KotSystemPage.jsx'
 import ReservationsPage from './features/restaurant/ReservationsPage.jsx'
 import TableLayoutPage from './features/restaurant/TableLayoutPage.jsx'
 import TablesPage from './features/restaurant/TablesPage.jsx'
 import TableTypesPage from './features/restaurant/TableTypesPage.jsx'
+import AccessLevelsPage from './features/users/AccessLevelsPage.jsx'
+import UsersPage from './features/users/UsersPage.jsx'
 import Combos from './pages/Combos.jsx'
+import ExpensesPage from './features/expenses/ExpensesPage.jsx'
 import ProductFormPage from './features/products/ProductFormPage.jsx'
 import ProductsPage from './features/products/ProductsPage.jsx'
 import Dashboard from './pages/Dashboard.jsx'
@@ -56,6 +62,12 @@ export default function App() {
         <Route path="/m/tables" element={<TablesPage />} />
         <Route path="/m/table-layout" element={<TableLayoutPage />} />
         <Route path="/m/table-reservation" element={<ReservationsPage />} />
+        <Route path="/m/kot-system" element={<KotSystemPage />} />
+        <Route path="/m/kot-orders" element={<KotOrdersPage />} />
+        <Route path="/m/kitchen-display-system" element={<KitchenDisplayPage />} />
+        <Route path="/m/expenses-entry" element={<ExpensesPage />} />
+        <Route path="/m/users" element={<UsersPage />} />
+        <Route path="/m/access-levels" element={<AccessLevelsPage />} />
         <Route path="/m/:slug" element={<Master />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

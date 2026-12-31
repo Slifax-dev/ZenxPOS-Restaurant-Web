@@ -1,5 +1,8 @@
 // New / edit booking: guest, date and time, then only the tables that are free for it.
-import { mdiLoading } from '@mdi/js'
+import {
+  mdiAccountOutline, mdiAlertCircleOutline, mdiCalendarCheckOutline, mdiCalendarClockOutline, mdiCalendarOutline,
+  mdiCellphone, mdiCheckCircleOutline, mdiClockOutline, mdiLoading, mdiNoteTextOutline, mdiTableChair,
+} from '@mdi/js'
 import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import Icon from '../../../../components/Icon.jsx'
@@ -10,6 +13,7 @@ import { dayLabel, prettyTime, serverDate, storeParts } from '../../utils/storeT
 import { seatsLabel } from '../../utils/tableRules.js'
 import FormModal from '../FormModal.jsx'
 import NumberStepper from '../NumberStepper.jsx'
+import './reservationForm.css'
 
 const MOBILE = /^[6-9]\d{9}$/
 
@@ -30,6 +34,7 @@ export default function ReservationForm({ reservation, lockedTable, onClose, onS
   const [note, setNote] = useState(reservation?.remarks || '')
   const [errors, setErrors] = useState({})
   const [free, setFree] = useState({})
+  const [attempt, setAttempt] = useState(0) // raised by Retry to check the tables again
 
   // Fill the name of a guest we already know.
   useEffect(() => {
@@ -41,7 +46,7 @@ export default function ReservationForm({ reservation, lockedTable, onClose, onS
     return () => { live = false; clearTimeout(timer) }
   }, [mobile, reservation, typedName])
 
-  const slot = date && time ? `${date}|${time}|${guests}` : ''
+  const slot = date && time ? `${date}|${time}|${guests}|${attempt}` : ''
   useEffect(() => {
     if (!slot) return undefined
     let live = true
@@ -61,7 +66,7 @@ export default function ReservationForm({ reservation, lockedTable, onClose, onS
   const hint = !slot ? 'Pick the date and time to see the free tables.'
     : checking ? 'Checking availability…'
       : free.error || (lockedTable ? (chosen ? `${lockedTable.tableName} is available.` : `${lockedTable.tableName} is not available. Choose another date or time.`)
-        : tables.length ? `${tables.length} tables available.` : 'No available tables for this time and party size.')
+        : tables.length ? `${tables.length} ${tables.length === 1 ? 'table' : 'tables'} available.` : 'No available tables for this time and party size.')
 
   const validate = () => {
     const found = {}
@@ -88,47 +93,73 @@ export default function ReservationForm({ reservation, lockedTable, onClose, onS
     remarks: note.trim() || null,
   })
 
-  const field = (key, label, control, required = true) => (
+  // Green when a table is free, red when none is.
+  const state = !slot || checking ? '' : free.error || !tables.length || (lockedTable && !chosen) ? 'bad' : 'good'
+  const stateIcon = checking ? mdiLoading : state === 'good' ? mdiCheckCircleOutline : state === 'bad' ? mdiAlertCircleOutline : mdiClockOutline
+  const ready = chosen && name.trim()
+
+  const field = (key, label, icon, control, required = true) => (
     <div className="field">
       <label className="field-label" htmlFor={`rv-${key}`}>{label} {required && <span className="required">*</span>}</label>
-      <div className={`input ${errors[key] ? 'invalid' : ''}`}>{control}</div>
+      <div className={`input ${errors[key] ? 'invalid' : ''}`}><Icon path={icon} className="field-icon" />{control}</div>
       {errors[key] && <p className="error-text">{errors[key]}</p>}
     </div>
   )
 
   return (
     <FormModal
+      className="rv-modal"
+      icon={mdiCalendarClockOutline}
       title={reservation ? 'Edit Reservation' : 'New Reservation'}
       editing={Boolean(reservation)}
       hint="Book a table for a guest in advance"
+      submitLabel={checking ? 'Checking tables…' : reservation ? 'Update Reservation' : 'Book Table'}
       validate={validate}
       save={save}
       savedMessage={reservation ? 'Reservation updated' : 'Table booked'}
       onClose={onClose}
       onSaved={() => onSaved(date)}
     >
+      <h3 className="rv-section">Customer</h3>
       <div className="rv-two">
         {/* The server does not change the guest of an existing booking. */}
-        {field('mobile', 'Mobile Number', <input id="rv-mobile" inputMode="numeric" maxLength={10} placeholder="10-digit mobile number" value={mobile} disabled={Boolean(reservation)} onChange={(event) => setMobile(event.target.value.replace(/\D/g, ''))} />)}
-        {field('name', 'Customer Name', <input id="rv-name" maxLength={40} placeholder="e.g. Ravi Kumar" value={name} disabled={Boolean(reservation)} onChange={(event) => { setName(event.target.value); setTypedName(Boolean(event.target.value)) }} />)}
-        {field('date', 'Date', <input id="rv-date" type="date" min={reservation ? undefined : now.date} value={date} onChange={(event) => setDate(event.target.value)} />)}
-        {field('time', 'Time', <input id="rv-time" type="time" value={time} onChange={(event) => setTime(event.target.value)} />)}
+        {field('mobile', 'Mobile Number', mdiCellphone, <input id="rv-mobile" inputMode="numeric" maxLength={10} placeholder="10-digit mobile number" value={mobile} disabled={Boolean(reservation)} onChange={(event) => setMobile(event.target.value.replace(/\D/g, ''))} />)}
+        {field('name', 'Customer Name', mdiAccountOutline, <input id="rv-name" maxLength={40} placeholder="e.g. Ravi Kumar" value={name} disabled={Boolean(reservation)} onChange={(event) => { setName(event.target.value); setTypedName(Boolean(event.target.value)) }} />)}
+      </div>
+
+      <h3 className="rv-section">Booking</h3>
+      <div className="rv-two">
+        {field('date', 'Date', mdiCalendarOutline, <input id="rv-date" type="date" min={reservation ? undefined : now.date} value={date} onChange={(event) => setDate(event.target.value)} />)}
+        {field('time', 'Time', mdiClockOutline, <input id="rv-time" type="time" value={time} onChange={(event) => setTime(event.target.value)} />)}
         <div className="field">
           <span className="field-label">Guests <span className="required">*</span></span>
-          <NumberStepper label="Guests" value={guests} min={1} max={limit} unit={guests === 1 ? 'guest' : 'guests'} onChange={setGuests} />
+          <NumberStepper label="Guests" value={guests} min={1} max={limit} unit={guests === 1 ? 'Guest' : 'Guests'} onChange={setGuests} />
         </div>
-        {field('table', 'Table', (
+        {field('table', 'Table', mdiTableChair, (
           <select id="rv-table" value={chosen ? tableId : ''} disabled={Boolean(lockedTable) || !tables.length} onChange={(event) => setTableId(event.target.value)}>
             <option value="">{!slot ? 'Pick date and time first' : checking ? 'Checking tables…' : tables.length ? 'Select table' : 'No free table'}</option>
             {tables.map((table) => <option key={table.id} value={table.id}>{`${table.name} · ${table.floorName} · ${seatsLabel(table.seats)}`}</option>)}
           </select>
         ))}
       </div>
-      <p className="muted rv-hint">{checking && <Icon path={mdiLoading} className="spin" />}{hint}</p>
-      {field('note', 'Note', <input id="rv-note" maxLength={160} placeholder="Optional, e.g. birthday, window side" value={note} onChange={(event) => setNote(event.target.value)} />, false)}
-      {chosen && name.trim() && (
-        <p className="rv-summary">Table {chosen.name} for {guests} {guests === 1 ? 'guest' : 'guests'}, {dayLabel(date, now.date)} at {prettyTime(time)}, in the name of {name.trim()}.</p>
-      )}
+
+      <p className={`rv-hint ${state}`} role="status">
+        <Icon path={stateIcon} size={16} className={checking ? 'spin' : undefined} />
+        <span>{hint}</span>
+        {free.error && !checking && <button type="button" onClick={() => setAttempt(attempt + 1)}>Retry</button>}
+      </p>
+
+      {field('note', 'Note', mdiNoteTextOutline, <textarea id="rv-note" rows={2} maxLength={160} placeholder="Optional, e.g. birthday, baby chair, window side" value={note} onChange={(event) => setNote(event.target.value)} />, false)}
+
+      <p className={`rv-summary ${ready ? 'ready' : ''}`}>
+        <Icon path={mdiCalendarCheckOutline} size={20} />
+        <span>
+          {ready
+            ? <>Table <b>{chosen.name}</b> for <b>{guests} {guests === 1 ? 'guest' : 'guests'}</b>, <b>{dayLabel(date, now.date)} at {prettyTime(time)}</b>, in the name of <b>{name.trim()}</b>.</>
+            : 'Fill in the customer, time and table to see the booking summary.'}
+        </span>
+      </p>
+      {Object.keys(errors).length > 0 && <p className="error-box" role="alert">Fix the highlighted fields to save this reservation.</p>}
     </FormModal>
   )
 }
