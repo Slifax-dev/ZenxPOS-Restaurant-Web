@@ -3,13 +3,14 @@ import { mdiBarcodeScan, mdiCheck, mdiPencilOutline } from '@mdi/js'
 import { useState } from 'react'
 import Icon from '../../../../components/Icon.jsx'
 import { showToast } from '../../../../components/toastStore.js'
+import { eanUsedElsewhere } from '../../api/productApi.js'
 import { STATUS_CHOICES } from '../../utils/productData.js'
 import { checkVariant, decimal, onlyDigits } from '../../utils/validation.js'
 import BarcodeScanner from '../BarcodeScanner.jsx'
 import Field from './Field.jsx'
 import Segmented from './Segmented.jsx'
 
-export default function VariantEditor({ variant, others, unitName, hasUnit, hasTax, onSave, onDirty, onNeedBasic }) {
+export default function VariantEditor({ variant, others, unitName, hasUnit, hasTax, productId, onSave, onDirty, onNeedBasic }) {
   const [values, setValues] = useState(variant)
   const [errors, setErrors] = useState({})
   const [saving, setSaving] = useState(false)
@@ -45,6 +46,13 @@ export default function VariantEditor({ variant, others, unitName, hasUnit, hasT
     setErrors(found)
     if (Object.keys(found).length) return
     setSaving(true)
+    const ean = values.eanCode.trim()
+    // If this check can't run, the server still refuses a repeated barcode on save.
+    if (ean && ean !== variant.eanCode && await eanUsedElsewhere(ean, productId).catch(() => false)) {
+      setErrors({ eanCode: 'This EAN code already exists.' })
+      setSaving(false)
+      return
+    }
     await onSave(values)
     setSaving(false)
   }

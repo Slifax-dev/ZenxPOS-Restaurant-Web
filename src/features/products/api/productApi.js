@@ -20,6 +20,14 @@ export const updateVariant = (variant) => post('/api/updateProductVariant', vari
 export const getSampleFile = () => api.get('/api/getProductSampleFile').then(dataOf)
 export const bulkUpload = (formData) => post('/api/productsBulkUpload', formData, UPLOAD)
 
+// Whether another product already has this barcode. The list search also matches barcodes.
+export const eanUsedElsewhere = async (eanCode, productId) => {
+  const { products } = await getProducts({
+    searchStr: eanCode, categoryId: null, subCategoryId: null, brandId: null, sizeId: null, colourId: null, taxId: null, status: null, page: 1,
+  })
+  return products.some((item) => item.productId !== productId && String(item.eanCode ?? '').toLowerCase() === eanCode.toLowerCase())
+}
+
 // A master list comes a page at a time, so read every page.
 export const getAllActive = async (url, listKey, extra = {}) => {
   const items = []
