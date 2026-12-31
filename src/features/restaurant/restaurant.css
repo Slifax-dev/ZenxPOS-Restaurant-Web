@@ -1,0 +1,29 @@
+/* Styles only the restaurant screens use; the rest comes from dashboard.css. */
+.rs-choices { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 12px; }
+.rs-choices label { position: relative; flex: 1 1 auto; padding: 8px 12px; border-radius: 9px; text-align: center; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; }
+.rs-choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rs-choices label:has(input:checked) { background: var(--primary); color: #FFFFFF; }
+.rs-choices label.on:has(input:checked) { background: #12A96B; }
+.rs-choices label.off:has(input:checked) { background: #E02424; }
+.rs-choices label:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+.rs-seats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rs-seats > button { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-weight: 700; }
+.rs-seats > button.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+.rs-stepper { display: inline-flex; align-items: center; gap: 14px; padding: 4px; border: 1px solid var(--border); border-radius: 12px; }
+.rs-stepper button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 9px; background: var(--primary-soft); color: var(--primary); }
+.rs-stepper button:disabled { opacity: .4; }
+.rs-stepper b { min-width: 74px; text-align: center; }
+.rs-stepper small { font-weight: 500; color: var(--muted); }
+
+.rs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.rs-facts dt { font-size: 12px; color: var(--muted); }
+.rs-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Reservation form and popup (also opened from Table Layout). */
+.rv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.rv-hint { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; }
+.rv-summary { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--primary-soft); font-size: 13px; }
+.rv-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.rv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.rv-actions button { display: inline-flex; align-items: center; gap: 6px; width: auto; font-size: 13px; }

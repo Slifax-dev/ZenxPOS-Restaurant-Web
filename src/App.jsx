@@ -4,6 +4,11 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { api } from './api/client.js'
 import { endpoints } from './api/endpoints.js'
 import AppLayout from './components/layout/AppLayout.jsx'
+import FloorsPage from './features/restaurant/FloorsPage.jsx'
+import ReservationsPage from './features/restaurant/ReservationsPage.jsx'
+import TableLayoutPage from './features/restaurant/TableLayoutPage.jsx'
+import TablesPage from './features/restaurant/TablesPage.jsx'
+import TableTypesPage from './features/restaurant/TableTypesPage.jsx'
 import Combos from './pages/Combos.jsx'
 import ProductFormPage from './features/products/ProductFormPage.jsx'
 import ProductsPage from './features/products/ProductsPage.jsx'
@@ -46,6 +51,11 @@ export default function App() {
         <Route path="/m/products" element={<ProductsPage />} />
         <Route path="/m/products/new" element={<ProductFormPage />} />
         <Route path="/m/products/:productId/edit" element={<ProductFormPage />} />
+        <Route path="/m/table-types" element={<TableTypesPage />} />
+        <Route path="/m/floors" element={<FloorsPage />} />
+        <Route path="/m/tables" element={<TablesPage />} />
+        <Route path="/m/table-layout" element={<TableLayoutPage />} />
+        <Route path="/m/table-reservation" element={<ReservationsPage />} />
         <Route path="/m/:slug" element={<Master />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
