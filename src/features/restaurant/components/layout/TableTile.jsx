@@ -18,7 +18,7 @@ export default function TableTile({ table, timeZone, onClick }) {
         <span className="tl-pill"><Icon path={look.icon} size={13} />{table.layoutStatus}</span>
         {table.ac && <Icon path={mdiSnowflake} size={16} className="tl-ac" />}
       </span>
-      <TableDrawing seats={table.people} name={table.tableName} />
+      <TableDrawing seats={table.people} name={table.tableName} busy={!['Available', 'Maintenance'].includes(table.layoutStatus)} />
       <span className="tl-seats"><Icon path={mdiAccountGroupOutline} size={15} />{seatsLabel(table.people)}</span>
       <small>{detail}</small>
     </button>
