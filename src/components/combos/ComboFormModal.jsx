@@ -1,5 +1,6 @@
 import {
-  mdiCheck, mdiClose, mdiContentSaveOutline, mdiFoodOutline, mdiLoading, mdiMinus, mdiPlus, mdiTrashCanOutline, mdiUpload,
+  mdiAlertCircleOutline, mdiCameraPlusOutline, mdiCheck, mdiClose, mdiCurrencyInr, mdiFoodOutline, mdiFormatListChecks, mdiImageAutoAdjust,
+  mdiLockOutline, mdiMinus, mdiPackageVariantClosed, mdiPencil, mdiPlus, mdiPlusCircle, mdiSale, mdiTrashCanOutline, mdiTuneVariant,
 } from '@mdi/js'
 import { useEffect, useState } from 'react'
 import { api } from '../../api/client.js'
@@ -180,40 +181,42 @@ export default function ComboFormModal({ combo, onClose, onSaved }) {
 
   return (
     <Modal label={combo ? 'Edit Combo' : 'New Combo'} className="master-modal combo-modal">
-      <header className="mm-header">
-        <span className="mm-badge"><Icon path={mdiFoodOutline} size={22} /></span>
+      <header className="cm-header">
+        <span className="cm-icon"><Icon path={mdiFoodOutline} size={20} /></span>
         <div>
           <h2>{combo ? 'Edit Combo' : 'New Combo'}</h2>
           <p>Menu items sold together at one price</p>
         </div>
         <label className={`switch ${active ? 'on' : ''}`}>
+          {active ? 'Active' : 'Inactive'}
           <input type="checkbox" role="switch" checked={active} onChange={(event) => setActive(event.target.checked)} />
           <i />
-          {active ? 'Active' : 'Inactive'}
         </label>
-        <button type="button" className="mm-close" onClick={close} aria-label="Close"><Icon path={mdiClose} /></button>
+        <button type="button" className="cm-close" onClick={close} aria-label="Close"><Icon path={mdiClose} size={20} /></button>
       </header>
 
       <form onSubmit={submit} noValidate>
-        <fieldset className="mm-body" disabled={saving}>
+        <div className="mm-body">
+        <fieldset disabled={saving}>
           <div className="combo-top">
             <div className="combo-image">
               {image.mode === 'manual' ? (
                 <label className="cover upload">
-                  {image.url ? <img src={image.url} alt="Combo" /> : <span><Icon path={mdiUpload} size={24} />Upload photo</span>}
+                  {image.url ? <><img src={image.url} alt="Combo" /><b className="cover-edit"><Icon path={mdiPencil} size={13} /></b></> : <span><Icon path={mdiCameraPlusOutline} size={24} />Upload photo</span>}
                   <input type="file" accept="image/png,image/jpeg,image/webp" onChange={chooseFile} />
                 </label>
               ) : (
                 <div className="cover">
                   {photos.length
                     ? photos.map((url, index) => <img key={url} src={url} alt="" style={{ ...photoPosition(index, photos.length), position: 'absolute', zIndex: index ? 0 : 1 }} />)
-                    : <span><Icon path={mdiFoodOutline} size={24} />Auto image</span>}
+                    : <span className="faint"><Icon path={mdiImageAutoAdjust} size={24} />Auto image from<br />combo items</span>}
                 </div>
               )}
               <div className="segmented">
                 <button type="button" aria-pressed={image.mode === 'auto'} onClick={() => setImage({ mode: 'auto' })}>Auto</button>
                 <button type="button" aria-pressed={image.mode === 'manual'} onClick={() => image.mode === 'auto' && setImage({ mode: 'manual' })}>Upload</button>
               </div>
+              <small className="hint">Photo optional</small>
             </div>
 
             <div>
@@ -230,6 +233,12 @@ export default function ComboFormModal({ combo, onClose, onSaved }) {
                 )}
                 {errors.parent && <p className="error-text">{errors.parent}</p>}
               </div>
+              {parent && (
+                <div className="parent-info">
+                  <span>Tax <b>{parent.taxName || 'None'}{parent.taxPercent != null ? ` (${parent.taxPercent}%)` : ''}</b></span>
+                  <span>Allow Discount <b>{Number(parent.allowDiscount) === 1 ? 'Yes' : 'No'}</b></span>
+                </div>
+              )}
               <div className="field">
                 <label className="field-label" htmlFor="combo-description">Description</label>
                 <div className="input"><textarea id="combo-description" rows="2" maxLength={200} placeholder="Describe what is included" value={description} onChange={(event) => setDescription(event.target.value)} /></div>
@@ -237,17 +246,21 @@ export default function ComboFormModal({ combo, onClose, onSaved }) {
             </div>
           </div>
 
-          <h3 className="combo-title">What&apos;s in this combo</h3>
-          <div className="segmented">
-            {[['fixed', 'Fixed'], ['customizable', 'Customizable']].map(([key, label]) => (
-              <button type="button" key={key} aria-pressed={comboType === key} onClick={() => { setComboType(key); clear('items', 'groups', 'groupErrors') }}>{label}</button>
+          <h3 className="cm-section"><Icon path={mdiFormatListChecks} size={16} />What&apos;s in this combo</h3>
+          <div className="type-switch">
+            {[['fixed', 'Fixed', mdiPackageVariantClosed], ['customizable', 'Customizable', mdiTuneVariant]].map(([key, label, icon]) => (
+              <button type="button" key={key} aria-pressed={comboType === key} onClick={() => { setComboType(key); clear('items', 'groups', 'groupErrors') }}><Icon path={icon} size={16} />{label}</button>
             ))}
           </div>
           <p className="hint">{comboType === 'fixed' ? 'You decide the exact items and quantities.' : 'Guests pick their items from groups you create (e.g. "Choose 1 drink").'}</p>
 
           {comboType === 'fixed' ? (
             <div className="combo-block">
-              <ProductPicker endpoint="/api/getComboComponents" label="Add item" placeholder="Search products to add" onPick={addItem} />
+              <div className="sub-head">
+                <span>Combo Items <span className="required">*</span></span>
+                {itemsCount > 0 && <span className="count-pill">{itemsCount} item{itemsCount === 1 ? '' : 's'} · {money(itemsTotal)}</span>}
+              </div>
+              <ProductPicker endpoint="/api/getComboComponents" label="Add item" placeholder="Add Item" icon={mdiPlusCircle} onPick={addItem} />
               {items.map((row) => {
                 const item = find(row.itemId)
                 return (
@@ -266,15 +279,26 @@ export default function ComboFormModal({ combo, onClose, onSaved }) {
                   </div>
                 )
               })}
-              {items.length > 0 && <p className="combo-total">{itemsCount} item{itemsCount === 1 ? '' : 's'} <b>{money(itemsTotal)}</b></p>}
+              {items.length > 0 && <p className="hint">Tip: picking the same product again adds +1 quantity.</p>}
               {errors.items && <p className="error-text">{errors.items}</p>}
             </div>
           ) : (
             <div className="combo-block">
+              <div className="sub-head">
+                <span>Selection Groups <span className="required">*</span></span>
+                {groups.length > 0 && <button type="button" className="add-group" onClick={() => { setGroups((current) => [...current, newGroup()]); clear('groups') }}><Icon path={mdiPlus} size={15} />Add group</button>}
+              </div>
+              {!groups.length && (
+                <button type="button" className="empty-group" onClick={() => { setGroups([newGroup()]); clear('groups') }}>
+                  <span><Icon path={mdiPlus} size={22} /></span>
+                  <strong>Add your first group</strong>
+                  <small>Example: “Choose 1 Burger”, then add the burgers guests can pick.</small>
+                </button>
+              )}
               {groups.map((group, index) => (
                 <div className="combo-group" key={group.key}>
                   <div className="combo-group-head">
-                    <strong>Group {index + 1}</strong>
+                    <strong className="group-index">GROUP {index + 1}</strong>
                     <button type="button" className="remove" onClick={() => setGroups((current) => current.filter((other) => other.key !== group.key))} aria-label={`Remove group ${index + 1}`}><Icon path={mdiTrashCanOutline} /></button>
                   </div>
                   <div className="group-fields">
@@ -287,7 +311,8 @@ export default function ComboFormModal({ combo, onClose, onSaved }) {
                       </label>
                     ))}
                   </div>
-                  <p className="field-label">Items guests can choose ({group.itemIds.length}) — extra charge ₹</p>
+                  <p className="field-label">Items guests can choose ({group.itemIds.length}) <span className="required">*</span></p>
+                  {group.itemIds.length > 0 && <p className="charge-head">Extra charge</p>}
                   {group.itemIds.map((id) => {
                     const item = find(id)
                     return (
@@ -302,25 +327,26 @@ export default function ComboFormModal({ combo, onClose, onSaved }) {
                   <ProductPicker
                     endpoint="/api/getComboComponents"
                     label="Add item to group"
-                    placeholder="Search products to add"
+                    placeholder="Add Item"
+                    icon={mdiPlusCircle}
                     exclude={group.itemIds}
                     onPick={(item) => { remember(item); updateGroup(group.key, (current) => ({ itemIds: [...current.itemIds, item.id] })) }}
                   />
                   {errors.groupErrors?.[group.key] && <p className="error-text">{errors.groupErrors[group.key]}</p>}
                 </div>
               ))}
-              <button type="button" className="secondary-button add-group" onClick={() => { setGroups((current) => [...current, newGroup()]); clear('groups') }}><Icon path={mdiPlus} />Add selection group</button>
               {errors.groups && <p className="error-text">{errors.groups}</p>}
             </div>
           )}
 
-          <h3 className="combo-title">Pricing</h3>
+          <h3 className="cm-section"><Icon path={mdiCurrencyInr} size={16} />Pricing</h3>
           <dl className="combo-prices">
-            <div><dt>Original Price{comboType === 'fixed' ? ' (auto)' : ''}</dt><dd>{comboType === 'fixed' ? money(itemsTotal) : 'Varies by customer selection'}</dd></div>
-            <div><dt>Selling Price (Parent Product)</dt><dd>{money(parent?.salePrice)}</dd></div>
+            <div><dt>Original Price{comboType === 'fixed' ? ' (Auto Calculated)' : ''}</dt><dd>{comboType === 'fixed' ? money(itemsTotal) : 'Varies by customer selection'}</dd></div>
+            <div><dt>Selling Price (Parent Product)</dt><dd><Icon path={mdiLockOutline} size={16} />{validPrice ? money(selling) : 'Select a priced product'}</dd></div>
           </dl>
           {errors.price && <p className="error-text">{errors.price}</p>}
-          <p className="combo-saving">
+          <p className={`combo-saving ${saved ? '' : 'none'}`}>
+            <Icon path={mdiSale} />
             {saved
               ? `Guests save ${money(saved)} (${Math.round((saved / itemsTotal) * 100)}% off)`
               : comboType === 'customizable'
@@ -330,14 +356,15 @@ export default function ComboFormModal({ combo, onClose, onSaved }) {
                   : 'Savings appear when combo price is below the items total.'}
           </p>
         </fieldset>
+        </div>
 
-        <footer className="mm-footer">
-          {problem && <p className="error-box" role="alert">{problem}</p>}
+        <footer className="cm-footer">
+          {problem && <p className="error-box" role="alert"><Icon path={mdiAlertCircleOutline} />{problem}</p>}
           {combo && <button type="button" className="secondary-button delete" onClick={archive} disabled={saving}><Icon path={mdiTrashCanOutline} />Delete</button>}
-          <button type="button" className="secondary-button" onClick={close} disabled={saving}><Icon path={mdiClose} />Cancel</button>
+          <button type="button" className="secondary-button" onClick={close} disabled={saving}>Cancel</button>
           <button type="submit" className="primary-button" disabled={saving}>
-            <Icon path={saving ? mdiLoading : combo ? mdiCheck : mdiContentSaveOutline} className={saving ? 'spin' : undefined} />
-            {saving ? 'Saving…' : combo ? 'Update Combo' : 'Save Combo'}
+            <Icon path={mdiCheck} />
+            {saving ? 'Working…' : combo ? 'Update Combo' : 'Save Combo'}
           </button>
         </footer>
       </form>
