@@ -10,7 +10,9 @@ export default {
     // vercel.json sends /api/<path> here with the path in __path.
     const path = url.searchParams.get('__path')
     url.searchParams.delete('__path')
-    const pathname = path ? `/api/${path}` : url.pathname
+    const uploads = url.searchParams.get('__uploads')
+    url.searchParams.delete('__uploads')
+    const pathname = uploads ? `/uploads/${uploads}` : path ? `/api/${path}` : url.pathname
 
     const headers = new Headers()
     for (const name of FORWARD) {

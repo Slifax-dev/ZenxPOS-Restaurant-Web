@@ -4,9 +4,10 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { api } from './api/client.js'
 import { endpoints } from './api/endpoints.js'
 import AppLayout from './components/layout/AppLayout.jsx'
-import ComingSoon from './pages/ComingSoon.jsx'
+import Combos from './pages/Combos.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import Login from './pages/Login.jsx'
+import Master from './pages/Master.jsx'
 import Register from './pages/Register.jsx'
 import Splash from './pages/Splash.jsx'
 import Subscription from './pages/Subscription.jsx'
@@ -39,7 +40,8 @@ export default function App() {
       <Route element={isLoggedIn ? <AppLayout /> : <Navigate to="/login" replace />}>
         <Route path="/home" element={<Dashboard />} />
         <Route path="/m/subscription" element={<Subscription />} />
-        <Route path="/m/:slug" element={<ComingSoon />} />
+        <Route path="/m/combos" element={<Combos />} />
+        <Route path="/m/:slug" element={<Master />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
