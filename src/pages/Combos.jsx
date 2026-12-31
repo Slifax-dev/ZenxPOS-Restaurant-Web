@@ -1,10 +1,13 @@
 import { mdiDownload, mdiEyeOutline, mdiMagnify, mdiPencilOutline, mdiPlus, mdiPrinterOutline, mdiRefresh } from '@mdi/js'
 import { useEffect, useState } from 'react'
 import { api } from '../api/client.js'
+import searching from '../assets/empty/SearchingNoItemsSmall.png'
 import ComboDetailModal from '../components/combos/ComboDetailModal.jsx'
 import ComboFormModal from '../components/combos/ComboFormModal.jsx'
 import Thumb from '../components/combos/Thumb.jsx'
+import EmptyState from '../components/EmptyState.jsx'
 import Icon from '../components/Icon.jsx'
+import Loader from '../components/Loader.jsx'
 import { showToast } from '../components/toastStore.js'
 import { contentsLabel, discountPercent, isFixed, money, typeLabel } from '../utils/combos.js'
 import { downloadCsv, printTable } from '../utils/exportTable.js'
@@ -127,8 +130,8 @@ export default function Combos() {
               ))}
             </tbody>
           </table>
-          {loading && <p className="empty">Loading…</p>}
-          {!loading && !rows.length && !result.error && <p className="empty">{filtered ? 'No combos match. Try a different name, type or status.' : 'No combos yet. Add one to sell menu items together at a better price.'}</p>}
+          {loading && <Loader />}
+          {!loading && !rows.length && !result.error && <EmptyState image={filtered ? searching : undefined} title={filtered ? 'No combos match these filters' : 'No combos yet'} hint={filtered ? 'Try a different name, type or status.' : 'Create a combo to sell menu items together at a better price.'} />}
         </div>
 
         <div className="master-footer">

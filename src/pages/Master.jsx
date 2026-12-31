@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react'
 import { useOutletContext, useParams } from 'react-router-dom'
 import { api } from '../api/client.js'
 import { endpoints } from '../api/endpoints.js'
+import EmptyState from '../components/EmptyState.jsx'
 import Icon from '../components/Icon.jsx'
+import Loader from '../components/Loader.jsx'
 import MasterFormModal from '../components/MasterFormModal.jsx'
 import { showToast } from '../components/toastStore.js'
 import { downloadCsv, printTable } from '../utils/exportTable.js'
@@ -181,8 +183,8 @@ function MasterList({ master, icon }) {
               ))}
             </tbody>
           </table>
-          {loading && <p className="empty">Loading…</p>}
-          {!loading && !rows.length && !result.error && <p className="empty">No records found</p>}
+          {loading && <Loader />}
+          {!loading && !rows.length && !result.error && <EmptyState image={master.emptyImage} title={`No ${master.plural} Found`} />}
         </div>
 
         <div className="master-footer">
