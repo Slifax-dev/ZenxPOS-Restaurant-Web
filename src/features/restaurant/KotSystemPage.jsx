@@ -74,30 +74,32 @@ export default function KotSystemPage() {
       <section className="panel">
         <h2 className="kot-heading">{active.label}<span>{groups.length} {groups.length === 1 ? 'table' : 'tables'}</span></h2>
         {error && <p className="error-box" role="alert">{error}<button type="button" className="retry" onClick={reload}>Retry</button></p>}
-        {loading && <Loader text="Loading KOTs…" />}
-        <div className="kot-grid">
-          {groups.map((group) => (
-            <KotTableCard
-              key={group.key}
-              group={group}
-              now={data.now}
-              timeZone={user?.timeZone}
-              busy={busy}
-              selectedIds={selectedIds}
-              onSelect={select}
-              onAddItem={(card) => navigate(`/m/kot-orders?table=${card.tableId}`)}
-              onAdvance={(kot, item) => setStatus(kot, item, ITEM_STATUS[item.status].next)}
-              onCancel={(kot, item) => setCancelling({ kot, item })}
-              onPrint={(card, tickets) => printKot(user?.businessName, card.title, tickets)}
+        <div className="kot-body">
+          {loading && <Loader text="Loading KOTs…" />}
+          <div className="kot-grid">
+            {groups.map((group) => (
+              <KotTableCard
+                key={group.key}
+                group={group}
+                now={data.now}
+                timeZone={user?.timeZone}
+                busy={busy}
+                selectedIds={selectedIds}
+                onSelect={select}
+                onAddItem={(card) => navigate(`/m/kot-orders?table=${card.tableId}`)}
+                onAdvance={(kot, item) => setStatus(kot, item, ITEM_STATUS[item.status].next)}
+                onCancel={(kot, item) => setCancelling({ kot, item })}
+                onPrint={(card, tickets) => printKot(user?.businessName, card.title, tickets)}
+              />
+            ))}
+          </div>
+          {data && !groups.length && (
+            <EmptyState
+              title={search ? 'No matching KOTs found' : filter === 'all' ? 'No KOTs yet' : `No ${active.label.toLowerCase()} KOTs`}
+              hint={search ? 'Try another KOT number, table or item.' : filter === 'all' ? 'Orders sent to the kitchen appear here.' : 'Try another filter above.'}
             />
-          ))}
+          )}
         </div>
-        {data && !groups.length && (
-          <EmptyState
-            title={search ? 'No matching KOTs found' : filter === 'all' ? 'No KOTs yet' : `No ${active.label.toLowerCase()} KOTs`}
-            hint={search ? 'Try another KOT number, table or item.' : filter === 'all' ? 'Orders sent to the kitchen appear here.' : 'Try another filter above.'}
-          />
-        )}
       </section>
 
       {cancelling && (

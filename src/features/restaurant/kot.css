@@ -14,6 +14,10 @@
 .kot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; align-items: start; }
 .kot-grid:empty { display: none; }
 
+/* The cards scroll inside this box; the loader and empty state sit in its middle. */
+.kot-body { display: flex; flex-direction: column; height: max(360px, calc(100dvh - 360px)); overflow-y: auto; }
+.kot-body > .loader, .kot-body > .empty-state { margin: auto; }
+
 .kot-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--primary-border); border-radius: 14px; background: var(--surface); }
 .kot-card > header { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: var(--primary-soft); border-bottom: 1px solid var(--primary-border); }
 .kot-card > header > div { flex: 1; min-width: 0; }
@@ -59,9 +63,7 @@
 @media (min-width: 700px) and (min-height: 640px) {
   .master.kot-page { height: calc(100dvh - 103px); grid-template-rows: auto auto minmax(0, 1fr); }
   .kot-page .kot-heading { margin-bottom: 12px; }
-  .kot-page .kot-grid { flex: 1; min-height: 0; overflow-y: auto; align-content: start; }
-  .kot-page .kot-grid:empty { display: none; }
-  .kot-page .panel > .empty-state { flex: 1; align-content: center; }
+  .kot-page .kot-body { flex: 1; height: auto; min-height: 0; }
 }
 
 .page-title .kot-search { width: min(100%, 320px); min-height: 42px; padding: 0 12px; background: var(--surface); }

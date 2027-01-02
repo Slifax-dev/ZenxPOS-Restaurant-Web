@@ -1,0 +1,16 @@
+/* Styles only the Complimentary screen uses. */
+@import '../restaurant/restaurant.css';
+
+.cp-name { display: grid; padding: 0; border: 0; background: none; color: var(--text); text-align: left; }
+.cp-name small { color: var(--muted); font-size: 11px; }
+.cp-empty-action { display: flex; justify-content: center; padding-bottom: 12px; }
+.cp-empty-action button { display: flex; align-items: center; gap: 6px; width: auto; }
+.cp-section { margin: 12px 0 8px; color: var(--primary); font-size: 13px; }
+.cp-offer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border-radius: 12px; background: var(--primary-soft); }
+.cp-offer > div { display: grid; }
+.cp-offer small { color: var(--muted); font-size: 11px; font-weight: 700; }
+.cp-offer strong { font-size: 18px; }
+.cp-offer span { font-size: 12px; }
+.cp-text { margin: 8px 0 0; font-size: 13px; }
+.cp-summary { margin-top: 10px; padding: 10px; border-radius: 10px; background: var(--primary-soft); font-size: 13px; }
+.cp-textarea textarea { width: 100%; padding: 8px 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; resize: vertical; }
