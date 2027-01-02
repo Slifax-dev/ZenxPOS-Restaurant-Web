@@ -43,8 +43,10 @@ export default function FloorForm({ record, existing, onClose, onSaved }) {
         {errors.code && <p className="error-text">{errors.code}</p>}
       </div>
       <Choices label="Floor Type" name="floorType" value={type} options={FLOOR_TYPES} onChange={setType} />
-      <Choices label="AC / Non-AC" name="ac" value={isAc} options={AC_CHOICES} onChange={setIsAc} />
-      <Choices label="Status" name="status" value={active} options={STATUS_CHOICES} onChange={setActive} />
+      <div className="rs-pair">
+        <Choices label="AC / Non-AC" name="ac" value={isAc} options={AC_CHOICES} onChange={setIsAc} />
+        <Choices label="Status" name="status" value={active} options={STATUS_CHOICES} onChange={setActive} />
+      </div>
     </FormModal>
   )
 }

@@ -93,13 +93,18 @@ export default function TableLayoutPage() {
         </div>
 
         {error && <p className="error-box" role="alert">{error}<button type="button" className="retry" onClick={reload}>Retry</button></p>}
-        {loading && <Loader />}
-        <div className="tl-grid">
-          {shown.map((table) => <TableTile key={table.id} table={table} timeZone={user?.timeZone} onClick={() => setOpen({ id: table.id, view: 'details' })} />)}
+        {/* One box of a fixed height, so the page does not grow when the tables arrive. */}
+        <div className="tl-body">
+          {loading && <Loader />}
+          {shown.length > 0 && (
+            <div className="tl-grid">
+              {shown.map((table) => <TableTile key={table.id} table={table} timeZone={user?.timeZone} onClick={() => setOpen({ id: table.id, view: 'details' })} />)}
+            </div>
+          )}
+          {data && !shown.length && (
+            <EmptyState image={noTables} title={tables.length ? 'No tables match these filters' : 'No tables yet'} hint={tables.length ? 'Try another floor, size or status.' : 'Add a table from the Tables screen to see it here.'} />
+          )}
         </div>
-        {data && !shown.length && (
-          <EmptyState image={noTables} title={tables.length ? 'No tables match these filters' : 'No tables yet'} hint={tables.length ? 'Try another floor, size or status.' : 'Add a table from the Tables screen to see it here.'} />
-        )}
 
         <div className="tl-legend">
           {Object.entries(LAYOUT_STATUS).map(([name, look]) => <span key={name}><i style={{ background: look.color }} />{name}</span>)}

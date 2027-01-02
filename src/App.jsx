@@ -4,6 +4,13 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { api } from './api/client.js'
 import { endpoints } from './api/endpoints.js'
 import AppLayout from './components/layout/AppLayout.jsx'
+import BillBusterPage from './features/promotions/BillBusterPage.jsx'
+import ComplimentaryPage from './features/promotions/ComplimentaryPage.jsx'
+import CouponsPage from './features/promotions/CouponsPage.jsx'
+import HappyHoursPage from './features/promotions/HappyHoursPage.jsx'
+import GroupWiseDiscountsPage from './features/promotions/GroupWiseDiscountsPage.jsx'
+import ProductWiseDiscountsPage from './features/promotions/ProductWiseDiscountsPage.jsx'
+import PurchaseWiseDiscountsPage from './features/promotions/PurchaseWiseDiscountsPage.jsx'
 import FloorsPage from './features/restaurant/FloorsPage.jsx'
 import KitchenDisplayPage from './features/restaurant/KitchenDisplayPage.jsx'
 import KotOrdersPage from './features/restaurant/KotOrdersPage.jsx'
@@ -54,6 +61,13 @@ export default function App() {
         <Route path="/home" element={<Dashboard />} />
         <Route path="/m/subscription" element={<Subscription />} />
         <Route path="/m/combos" element={<Combos />} />
+        <Route path="/m/coupons" element={<CouponsPage />} />
+        <Route path="/m/bill-buster" element={<BillBusterPage />} />
+        <Route path="/m/happy-hours" element={<HappyHoursPage />} />
+        <Route path="/m/complimentary" element={<ComplimentaryPage />} />
+        <Route path="/m/group-wise-discounts" element={<GroupWiseDiscountsPage />} />
+        <Route path="/m/product-wise-discounts" element={<ProductWiseDiscountsPage />} />
+        <Route path="/m/purchase-wise-discounts" element={<PurchaseWiseDiscountsPage />} />
         <Route path="/m/products" element={<ProductsPage />} />
         <Route path="/m/products/new" element={<ProductFormPage />} />
         <Route path="/m/products/:productId/edit" element={<ProductFormPage />} />

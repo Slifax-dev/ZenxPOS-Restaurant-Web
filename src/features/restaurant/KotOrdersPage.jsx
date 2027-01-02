@@ -6,7 +6,7 @@ import { useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { useSearchParams } from 'react-router-dom'
 import Icon from '../../components/Icon.jsx'
-import Loader from '../../components/Loader.jsx'
+import ChefLoader from './components/orders/ChefLoader.jsx'
 import { showToast } from '../../components/toastStore.js'
 import { errorText } from '../../utils/masters.js'
 import { menuIcon } from '../../utils/menu.js'
@@ -163,7 +163,7 @@ export default function KotOrdersPage() {
       <div className="ko-body">
         <section className="panel">
           {error && <p className="error-box" role="alert">{error}<button type="button" className="retry" onClick={reload}>Retry</button></p>}
-          {loading && <Loader text="Loading tables…" />}
+          {loading && <ChefLoader text="Loading tables…" />}
           {table && <MenuGrid menu={menu} categories={categories} category={category} onCategory={setCategory} cart={cart} onAdd={addDish} />}
           {!table && data && <TablePicker tables={tables} carts={carts} search={search} timeZone={user?.timeZone} onPick={pick} />}
         </section>

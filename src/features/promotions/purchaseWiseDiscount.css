@@ -1,0 +1,11 @@
+/* Purchase Wise Discounts only. */
+.pwd-results { max-height: 200px; margin-top: 6px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+.pwd-results button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 8px 12px; border: 0; background: none; color: var(--text); text-align: left; font-size: 13px; }
+.pwd-results button:hover { background: var(--field); }
+.pwd-results small { display: block; color: var(--muted); }
+.pwd-results p { padding: 8px 12px; }
+.pwd-tier { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px; gap: 0 10px; align-items: start; }
+.pwd-tier .icon-button { width: 34px; height: 34px; margin-top: 24px; color: var(--danger); }
+.pwd-tier > p { grid-column: 1 / -1; margin: -8px 0 10px; font-size: 12px; }
+.pwd-add { display: flex; align-items: center; gap: 4px; min-height: 32px; padding: 4px 12px; }
+.pwd-tiers { display: flex; flex-wrap: wrap; gap: 4px; }

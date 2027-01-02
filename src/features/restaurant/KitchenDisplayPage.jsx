@@ -76,27 +76,29 @@ export default function KitchenDisplayPage() {
 
       <section className="panel">
         {error && <p className="error-box" role="alert">{error}<button type="button" className="retry" onClick={reload}>Retry</button></p>}
-        {loading && <Loader text="Loading kitchen orders…" />}
-        <div className="kot-grid">
-          {shown.map((kot) => (
-            <KdsTicketCard
-              key={kot.id}
-              kot={kot}
-              now={data.now}
-              timeZone={timeZone}
-              busy={busy}
-              onItem={(ticket, item) => ask(ticket, [item], ITEM_STATUS[item.status].next)}
-              onAll={(ticket, from) => ask(ticket, ticket.items.filter((item) => item.status === from), ITEM_STATUS[from].next)}
-              onCancel={(ticket) => ask(ticket, ticket.items.filter((item) => !['served', 'cancelled'].includes(item.status)), 'cancelled')}
+        <div className="kot-body">
+          {loading && <Loader text="Loading kitchen orders…" />}
+          <div className="kot-grid">
+            {shown.map((kot) => (
+              <KdsTicketCard
+                key={kot.id}
+                kot={kot}
+                now={data.now}
+                timeZone={timeZone}
+                busy={busy}
+                onItem={(ticket, item) => ask(ticket, [item], ITEM_STATUS[item.status].next)}
+                onAll={(ticket, from) => ask(ticket, ticket.items.filter((item) => item.status === from), ITEM_STATUS[from].next)}
+                onCancel={(ticket) => ask(ticket, ticket.items.filter((item) => !['served', 'cancelled'].includes(item.status)), 'cancelled')}
+              />
+            ))}
+          </div>
+          {data && !shown.length && (
+            <EmptyState
+              title={search ? 'No matching KOTs found' : filter === 'all' ? 'No kitchen orders yet' : `No ${active.label.toLowerCase()} orders`}
+              hint={search ? 'Try searching with another KOT number, table or item.' : 'New orders will appear here automatically.'}
             />
-          ))}
+          )}
         </div>
-        {data && !shown.length && (
-          <EmptyState
-            title={search ? 'No matching KOTs found' : filter === 'all' ? 'No kitchen orders yet' : `No ${active.label.toLowerCase()} orders`}
-            hint={search ? 'Try searching with another KOT number, table or item.' : 'New orders will appear here automatically.'}
-          />
-        )}
       </section>
 
       {pending && <KdsConfirmModal {...pending} busy={busy} onClose={() => !busy && setPending(null)} onConfirm={confirm} />}
