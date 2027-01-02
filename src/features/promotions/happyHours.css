@@ -1,0 +1,43 @@
+/* Styles only the Happy Hours screen uses. */
+.hh-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; border-bottom: 1px solid var(--divider); }
+.hh-tabs button { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: 13px; font-weight: 600; }
+.hh-tabs button.active { border-bottom-color: var(--primary); color: var(--primary); }
+.hh-results { display: grid; max-height: 200px; margin-top: 6px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+.hh-results > p { padding: 10px; font-size: 13px; }
+.hh-results button { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border: 0; border-bottom: 1px solid var(--divider); background: none; color: var(--text); text-align: left; font-size: 13px; }
+.hh-results button:hover { background: var(--field); }
+.hh-results small, .hh-list small { display: block; color: var(--muted); font-size: 11px; }
+.hh-results em { color: var(--primary); font-style: normal; font-weight: 700; font-size: 12px; }
+.hh-list { max-height: 220px; margin: 8px 0 0; padding: 0; overflow-y: auto; list-style: none; }
+.hh-list li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--divider); font-size: 13px; }
+.hh-list li > span { flex: 1; min-width: 0; }
+.hh-add { display: grid; grid-template-columns: minmax(0, 1fr) 110px auto; gap: 8px; }
+.hh-add .secondary-button { display: flex; align-items: center; gap: 4px; }
+
+.hh-tabs button:disabled { opacity: .45; cursor: not-allowed; }
+.hh-row { cursor: pointer; }
+.hh-empty-action { display: flex; justify-content: center; padding-bottom: 12px; }
+.hh-empty-action button { display: flex; align-items: center; gap: 6px; width: auto; }
+
+/* Popup: one column on a phone (details, schedule, rows, preview), two from 800px. */
+.modal.master-modal.hh-modal { width: min(100%, 980px); margin: auto; }
+.hh-body { display: flex; flex-direction: column; gap: 10px; }
+.hh-col { display: contents; }
+.hh-details { order: 1; }
+.hh-schedule { order: 2; }
+.hh-rows { order: 3; }
+.hh-preview { order: 4; }
+@media (min-width: 800px) {
+  .hh-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+  .hh-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+}
+.hh-card { padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; }
+.hh-card h3 { font-size: 14px; }
+.hh-card > p { margin-bottom: 8px; color: var(--muted); font-size: 12px; }
+.hh-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); column-gap: 10px; align-items: start; }
+.hh-preview { background: var(--primary-soft); }
+.hh-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.hh-preview strong { color: var(--primary); font-size: 18px; }
+.hh-preview p { margin: 4px 0 0; }
+.hh-ladder { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: 13px; }
+.hh-clear { display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--muted); }

@@ -1,0 +1,4 @@
+/* Styles only the group wise discount screen uses. */
+.gwd-quick { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 12px; }
+.gwd-quick button { padding: 4px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; }
+.gwd-quick button.on { border-color: var(--primary); background: var(--primary); color: #FFFFFF; }

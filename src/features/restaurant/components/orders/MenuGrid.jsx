@@ -4,7 +4,7 @@ import noResult from '../../../../assets/empty/SearchingNoItemsSmall.png'
 import Thumb from '../../../../components/combos/Thumb.jsx'
 import EmptyState from '../../../../components/EmptyState.jsx'
 import Icon from '../../../../components/Icon.jsx'
-import Loader from '../../../../components/Loader.jsx'
+import ChefLoader from './ChefLoader.jsx'
 import { money } from '../../../../utils/combos.js'
 
 export default function MenuGrid({ menu, categories, category, onCategory, cart, onAdd }) {
@@ -18,7 +18,7 @@ export default function MenuGrid({ menu, categories, category, onCategory, cart,
         ))}
       </div>
       {menu.error && <p className="error-box" role="alert">{menu.error}<button type="button" className="retry" onClick={menu.retry}>Retry</button></p>}
-      {menu.loading && <Loader text="Loading menu…" />}
+      {menu.loading && <ChefLoader text="Loading menu…" />}
       <div className="ko-scroll ko-menu">
         {menu.items.map((item) => {
           const quantity = cart.reduce((sum, row) => (row.productId === item.id ? sum + row.qty : sum), 0)

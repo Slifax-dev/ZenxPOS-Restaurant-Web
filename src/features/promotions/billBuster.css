@@ -1,0 +1,26 @@
+/* Bill Buster only: free item rows and the item search list. */
+.bb-free { display: block; font-size: 12px; }
+.bb-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--primary-soft); font-size: 13px; }
+.bb-items { display: grid; gap: 8px; margin-top: 8px; }
+.bb-head { display: flex; align-items: center; justify-content: space-between; }
+.bb-head .secondary-button { display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; font-size: 12px; }
+.bb-item { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 12px; }
+.bb-item-top { display: flex; align-items: flex-start; gap: 8px; }
+.bb-item-top .row-edit { flex-shrink: 0; width: 44px; height: 44px; }
+.bb-picker { flex: 1; min-width: 0; }
+.bb-options { max-height: 180px; margin: 4px 0 0; padding: 4px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; list-style: none; font-size: 13px; }
+.bb-options li.muted, .bb-options li.error-text { padding: 6px 8px; }
+.bb-options button { width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: none; color: var(--text); text-align: left; }
+.bb-options button:hover, .bb-options button:focus-visible { background: var(--field); }
+.bb-item-bottom { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: start; font-size: 13px; }
+.bb-item-bottom small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; }
+.bb-item-bottom input { width: 100%; min-width: 0; }
+@media (max-width: 520px) { .bb-item-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.modal.master-modal.pr-bill-modal { width: min(100%, 1000px); }
+@media (min-width: 860px) { .bb-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: 18px; align-items: start; } }
+.bb-badge { display: grid; place-items: center; flex-shrink: 0; width: 26px; height: 26px; margin-top: 9px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 700; }
+.bb-preview { display: grid; gap: 6px; margin-top: 10px; padding: 12px; border: 1px solid var(--primary-border); border-radius: 12px; background: var(--primary-soft); font-size: 13px; }
+.bb-preview strong { font-size: 16px; color: var(--primary); }
+.bb-ladder { display: flex; justify-content: space-between; gap: 10px; }
+.bb-ladder span { min-width: 0; overflow-wrap: anywhere; }
+.bb-ladder b { white-space: nowrap; }

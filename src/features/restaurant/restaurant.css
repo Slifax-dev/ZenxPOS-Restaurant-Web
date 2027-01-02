@@ -6,6 +6,10 @@
 .rs-choices label.on:has(input:checked) { background: #12A96B; }
 .rs-choices label.off:has(input:checked) { background: #E02424; }
 .rs-choices label:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+/* Two short choices next to each other, a little smaller than a full row. */
+.rs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+.rs-pair .field.full { grid-column: auto; }
+.rs-pair .rs-choices label { padding: 6px 8px; }
 
 .rs-seats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .rs-seats > button { width: 40px; height: 40px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-weight: 700; }
